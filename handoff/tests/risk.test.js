@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict');
+const R=require('../src/risk'), W=require('../src/risk-weights');
+const base=R.predict(7,4,3);
+assert(base>0&&base<1);
+assert(R.predict(1,4,3)>base);assert(R.predict(7,18,3)>base);assert(R.predict(7,4,10)>base);
+assert.equal(R.level(R.predict(14,1,0)).id,'low');
+assert.equal(R.level(R.predict(0,24,12)).id,'high');
+for(const [d,h,p] of [[-1,4,3],[15,4,3],[3,0,3],[3,25,3],[3,4,13],[1.5,4,3],[NaN,4,3]]) assert.throws(()=>R.predict(d,h,p),RangeError);
+assert.equal(W.source,'synthetic simulation only');
+assert.equal(W.metrics.train_count+W.metrics.test_count,1800);
+console.log('OK: model inference, monotonic scenarios, bounds and provenance.');

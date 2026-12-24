@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+.venv/
+node_modules/
+screenshots/*.png
+presentation/deck-preview.png
+private/
